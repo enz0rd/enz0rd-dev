@@ -97,6 +97,13 @@ export const content: Record<Locale, Content> = {
       title: "Projetos",
       items: [
         {
+          name: "Project Ars",
+          href: "https://projectars.enz0rd.com",
+          description:
+            "Editor de design vetorial open-source com assistente de IA integrado, com suporte a Claude, OpenAI e ao protocolo MCP para automação de designs.",
+          tags: ["React", "TypeScript", "Supabase"],
+        },
+        {
           name: "quickurl",
           href: "https://quickurl.com.br",
           description:
@@ -144,13 +151,6 @@ export const content: Record<Locale, Content> = {
           description:
             "Clone de feed social inspirado no Instagram, criado para praticar arquitetura de componentes.",
           tags: ["React"],
-        },
-        {
-          name: "EmailProto",
-          href: "https://github.com/enz0rd/Email-Prototype",
-          description:
-            "Protótipo de sistema de email explorando fluxos de envio, caixa de entrada e templates.",
-          tags: ["Node.js"],
         },
         {
           name: "muito mais",
@@ -268,6 +268,13 @@ export const content: Record<Locale, Content> = {
       title: "Projects",
       items: [
         {
+          name: "Project Ars",
+          href: "https://projectars.enz0rd.com",
+          description:
+            "An open-source vector design editor with a built-in AI assistant, supporting Claude, OpenAI and the MCP protocol for design automation.",
+          tags: ["React", "TypeScript", "Supabase"],
+        },
+        {
           name: "quickurl",
           href: "https://quickurl.com.br",
           description: "A fast, minimal URL shortener with custom slugs and click analytics.",
@@ -310,12 +317,6 @@ export const content: Record<Locale, Content> = {
           href: "https://github.com/enz0rd/instaz0rd",
           description: "An Instagram-inspired social feed clone built to practice component architecture.",
           tags: ["React"],
-        },
-        {
-          name: "EmailProto",
-          href: "https://github.com/enz0rd/Email-Prototype",
-          description: "A prototype email system exploring sending, inbox and template rendering flows.",
-          tags: ["Node.js"],
         },
         {
           name: "much more",
