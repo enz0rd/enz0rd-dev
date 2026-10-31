@@ -12,10 +12,10 @@ export function ContactButton({ className }: { className?: string }) {
   const href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(t.contact.subject)}`;
 
   return (
-    <Button asChild className={className}>
-      <a href={href}>
-        <Mail className="size-4" />
-        <span className="hidden sm:inline">{t.contact.label}</span>
+    <Button asChild className={`contact-button ${className ?? ""}`}>
+      <a href={href} aria-label={t.contact.label}>
+        <Mail className="size-4 text-primary-foreground" />
+        <span className="hidden sm:inline text-primary-foreground">{t.contact.label}</span>
       </a>
     </Button>
   );

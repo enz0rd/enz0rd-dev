@@ -30,6 +30,7 @@ export type EducationItem = {
 
 export type Content = {
   nav: {
+    label: string;
     presentation: string;
     projects: string;
     experience: string;
@@ -45,6 +46,9 @@ export type Content = {
   };
   projects: {
     title: string;
+    note: string;
+    selectedLabel: string;
+    visitLabel: string;
     items: Project[];
   };
   experience: {
@@ -80,6 +84,7 @@ const UNOCHAPECO_URL = "https://uno.edu.br/";
 export const content: Record<Locale, Content> = {
   pt: {
     nav: {
+      label: "Navegação principal",
       presentation: "Apresentação",
       projects: "Projetos",
       experience: "Experiências",
@@ -95,6 +100,9 @@ export const content: Record<Locale, Content> = {
     },
     projects: {
       title: "Projetos",
+      note: "Uma seleção de produtos e experimentos feitos com tecnologias web.",
+      selectedLabel: "Projeto selecionado",
+      visitLabel: "Visitar projeto",
       items: [
         {
           name: "Project Ars",
@@ -251,6 +259,7 @@ export const content: Record<Locale, Content> = {
   },
   en: {
     nav: {
+      label: "Main navigation",
       presentation: "About",
       projects: "Projects",
       experience: "Experience",
@@ -266,6 +275,9 @@ export const content: Record<Locale, Content> = {
     },
     projects: {
       title: "Projects",
+      note: "A selection of products and experiments built with web technologies.",
+      selectedLabel: "Selected project",
+      visitLabel: "Visit project",
       items: [
         {
           name: "Project Ars",

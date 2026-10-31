@@ -14,34 +14,35 @@ export function Reveal({
   delay?: number;
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = React.useState(false);
 
   React.useEffect(() => {
     const node = ref.current;
-    if (!node) return;
+    if (!node || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
+          node.dataset.revealed = "true";
+          observer.unobserve(node);
         }
       },
-      { threshold: 0.15 }
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
     );
+
+    node.dataset.revealReady = "true";
     observer.observe(node);
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      delete node.dataset.revealReady;
+      delete node.dataset.revealed;
+    };
   }, []);
 
   return (
     <div
       ref={ref}
-      className={cn(
-        "transition-all duration-700 ease-out",
-        visible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
-        className
-      )}
-      style={{ transitionDelay: `${delay}ms` }}
+      className={cn("reveal", className)}
+      style={{ "--reveal-delay": `${delay}ms` } as React.CSSProperties}
     >
       {children}
     </div>

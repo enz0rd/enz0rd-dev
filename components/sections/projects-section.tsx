@@ -1,45 +1,61 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
+import { useState } from "react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/language-provider";
-import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/reveal";
 
 export function ProjectsSection() {
   const { t } = useLanguage();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const activeProject = t.projects.items[activeIndex];
 
   return (
-    <section id="projects" className="container mx-auto scroll-mt-16 px-4">
-      <h2 className="mb-8 text-center text-2xl font-bold sm:text-3xl">{t.projects.title}</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {t.projects.items.map((project, index) => (
-          <Reveal key={project.name} delay={index * 60}>
-            <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block">
-              <Card className="h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:border-foreground group-hover:shadow-lg">
-                <CardHeader>
-                  <CardTitle className="flex items-center justify-between gap-2 text-base">
-                    {project.name}
-                    <ExternalLink className="size-4 shrink-0 text-muted-foreground transition-colors group-hover:text-foreground" />
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm text-muted-foreground">{project.description}</p>
-                </CardContent>
-                {project.tags.length > 0 && (
-                  <CardFooter className="flex-wrap gap-1.5">
-                    {project.tags.map((tag) => (
-                      <Badge key={tag} variant="outline">
-                        {tag}
-                      </Badge>
-                    ))}
-                  </CardFooter>
-                )}
-              </Card>
+    <section id="projects" className="portfolio-section projects-section page-gutter">
+      <div className="projects-section__intro">
+        <h2 className="section-heading">{t.projects.title}</h2>
+        <p className="projects-section__note">{t.projects.note}</p>
+      </div>
+      <div className="projects-explorer">
+        <div className="project-list" role="group" aria-label={t.projects.title}>
+          {t.projects.items.map((project, index) => (
+            <Reveal key={project.name} delay={index * 45}>
+              <button
+                type="button"
+                className="project-choice"
+                aria-pressed={activeIndex === index}
+                onPointerEnter={() => setActiveIndex(index)}
+                onFocus={() => setActiveIndex(index)}
+                onClick={() => setActiveIndex(index)}
+              >
+                <span>{project.name}</span>
+                <ArrowDownRight className="project-choice__arrow size-5" aria-hidden="true" />
+              </button>
+            </Reveal>
+          ))}
+        </div>
+        <article className="project-detail" aria-live="polite">
+          <div className="project-detail__content" key={activeProject.name}>
+            <span className="text-sm text-muted-foreground">{t.projects.selectedLabel}</span>
+            <h3>{activeProject.name}</h3>
+            <p>{activeProject.description}</p>
+            {activeProject.tags.length > 0 && (
+              <div className="project-detail__tags">
+                {activeProject.tags.map((tag) => (
+                  <span key={tag}>{tag}</span>
+                ))}
+              </div>
+            )}
+          </div>
+          <div className="project-detail__footer">
+            <a href={activeProject.href} target="_blank" rel="noopener noreferrer">
+              {t.projects.visitLabel}
+              <span className="sr-only">{activeProject.name}</span>
+              <ArrowUpRight className="size-4" aria-hidden="true" />
             </a>
-          </Reveal>
-        ))}
+          </div>
+        </article>
       </div>
     </section>
   );

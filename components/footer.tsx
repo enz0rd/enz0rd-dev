@@ -9,34 +9,39 @@ export function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-border">
-      <div className="container mx-auto flex flex-col items-center gap-4 px-4 py-10 text-center">
-        <span className="text-sm text-muted-foreground">{t.footer.social}</span>
-        <div className="flex gap-3">
+    <footer className="site-footer">
+      <div className="page-gutter">
+        <div className="site-footer__top">
+          <p>{t.footer.social}</p>
+          <div className="footer-socials">
           <a href="https://instagram.com/enz0rd" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
             <InstagramLogoIcon
-              size={28}
-              className="cursor-pointer transition-colors hover:text-pink-500"
+              size={24}
               weight="fill"
             />
           </a>
           <a href="https://linkedin.com/in/enz0rd" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
             <LinkedinLogoIcon
-              size={28}
-              className="cursor-pointer transition-colors hover:text-blue-500"
+              size={24}
               weight="fill"
             />
           </a>
           <a href="https://github.com/enz0rd" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
             <GithubLogoIcon
-              size={28}
-              className="cursor-pointer transition-colors hover:text-foreground"
+              size={24}
               weight="fill"
             />
           </a>
+          </div>
         </div>
-        <HiddenDuck />
-        <span className="text-xs text-muted-foreground">{t.footer.builtWith}</span>
+        <a href="#home" className="footer-mark" aria-label="Voltar ao início">
+          enz0rd
+        </a>
+        <div className="site-footer__bottom">
+          <span>{t.footer.builtWith}</span>
+          <HiddenDuck />
+          <a href="#home">↑ {t.nav.presentation}</a>
+        </div>
       </div>
     </footer>
   );
