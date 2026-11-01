@@ -119,11 +119,11 @@ export const content: Record<Locale, Content> = {
           tags: ["Next.js", "PostgreSQL"],
         },
         {
-          name: "GoClass",
-          href: "https://dev-goclass.vercel.app/",
+          name: "Verbo",
+          href: "https://verbo.enz0rd.com/",
           description:
-            "Plataforma educacional inspirada no Google Classroom para gerenciar turmas, atividades e notas.",
-          tags: ["React", "Node.js"],
+            "Jogo diário de adivinhação de palavras em português, no estilo 'adivinhe a palavra do dia' — mas sempre com um verbo no infinitivo.",
+          tags: ["React", "Next.js"],
         },
         {
           name: "Estúdio Puçá",
@@ -293,11 +293,11 @@ export const content: Record<Locale, Content> = {
           tags: ["Next.js", "PostgreSQL"],
         },
         {
-          name: "GoClass",
-          href: "https://dev-goclass.vercel.app/",
+          name: "Verbo",
+          href: "https://verbo.enz0rd.com/",
           description:
-            "An educational platform inspired by Google Classroom for managing classes, assignments and grades.",
-          tags: ["React", "Node.js"],
+            "A daily Portuguese word guessing game in the style of 'guess the word of the day' — but always with an infinitive verb.",
+          tags: ["React", "Next.js"],
         },
         {
           name: "Estúdio Puçá",
