@@ -105,6 +105,12 @@ export const content: Record<Locale, Content> = {
       visitLabel: "Visitar projeto",
       items: [
         {
+          name: "Notchly", 
+          href: "https://notchly.enz0rd.com",
+          description: "Assistente de voz local para Linux com notch animado: nome de ativação personalizado, multilíngue, Ollama + Whisper + Piper, ícone na bandeja. AppImage.",
+          tags: ["Python"],
+        },
+        {
           name: "Project Ars",
           href: "https://projectars.enz0rd.com",
           description:
@@ -279,6 +285,12 @@ export const content: Record<Locale, Content> = {
       selectedLabel: "Selected project",
       visitLabel: "Visit project",
       items: [
+        {
+          name: "Notchly", 
+          href: "https://notchly.enz0rd.com",
+          description: "Local voice assistant for Linux with an animated notch: custom wake name, multilingual, Ollama + Whisper + Piper, tray icon. AppImage.",
+          tags: ["Python"],
+        },
         {
           name: "Project Ars",
           href: "https://projectars.enz0rd.com",
