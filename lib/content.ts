@@ -105,6 +105,13 @@ export const content: Record<Locale, Content> = {
       visitLabel: "Visitar projeto",
       items: [
         {
+          name: "cskills",
+          href: "https://cskills.enz0rd.com",
+          description:
+            "Catálogo não oficial de mais de 4.600 plugins e skills do Claude Code, com nota de segurança de 0 a 5 por análise estática (arquivo e linha de cada sinal) e índice atualizado a cada 6 horas por GitHub Actions.",
+          tags: ["Next.js", "TypeScript", "GitHub Actions"],
+        },
+        {
           name: "Notchly", 
           href: "https://notchly.enz0rd.com",
           description: "Assistente de voz local para Linux com notch animado: nome de ativação personalizado, multilíngue, Ollama + Whisper + Piper, ícone na bandeja. AppImage.",
@@ -285,6 +292,13 @@ export const content: Record<Locale, Content> = {
       selectedLabel: "Selected project",
       visitLabel: "Visit project",
       items: [
+        {
+          name: "cskills",
+          href: "https://cskills.enz0rd.com",
+          description:
+            "Unofficial catalog of 4,600+ Claude Code plugins and skills, each with a 0–5 security score from static analysis (file and line for every signal), re-indexed every 6 hours by GitHub Actions.",
+          tags: ["Next.js", "TypeScript", "GitHub Actions"],
+        },
         {
           name: "Notchly", 
           href: "https://notchly.enz0rd.com",
