@@ -7,6 +7,20 @@ export type Project = {
   tags: string[];
 };
 
+export type FeaturedKey = "monitrip" | "cskills" | "notchly" | "ars" | "quickurl";
+
+export type FeaturedProject = {
+  key: FeaturedKey;
+  name: string;
+  href: string;
+  kicker: string;
+  headline: string;
+  description: string;
+  tags: string[];
+  /** Short visible labels used inside the code-built visual of the chapter. */
+  visual: string[];
+};
+
 export type ExperienceItem = {
   role: string;
   company: string;
@@ -43,6 +57,12 @@ export type Content = {
     location: string;
     bio: string;
     ctaProjects: string;
+  };
+  featured: {
+    title: string;
+    note: string;
+    visitLabel: string;
+    items: FeaturedProject[];
   };
   projects: {
     title: string;
@@ -98,12 +118,81 @@ export const content: Record<Locale, Content> = {
       bio: "Desenvolvedor fullstack com experiência em TypeScript, JavaScript, React e Node.js na construção de aplicações robustas e escaláveis. Comecei a programar em janeiro de 2023 e já desenvolvi projetos como um sistema de email, uma plataforma educacional inspirada no Google Classroom e diversas APIs RESTful com Express.js. Meu foco é entregar código de alta qualidade e fácil manutenção.",
       ctaProjects: "Ver projetos",
     },
+    featured: {
+      title: "Últimos projetos",
+      note: "O que construí mais recentemente. Role para ver cada um em ação.",
+      visitLabel: "Visitar",
+      items: [
+        {
+          key: "monitrip",
+          name: "MoniTrip",
+          href: "https://monitrip.enz0rd.com",
+          kicker: "Viagem em grupo",
+          headline: "Alguém vigia o preço por você.",
+          description:
+            "Você diz de onde sai, quanto quer gastar e quando (ou deixa em aberto). O MoniTrip acompanha os voos e avisa o grupo por push quando surge uma oportunidade, inclusive em destinos que ninguém tinha considerado.",
+          tags: ["Next.js", "Neon", "PWA", "Web Push"],
+          visual: ["Florianópolis", "Destino em aberto"],
+        },
+        {
+          key: "cskills",
+          name: "cskills",
+          href: "https://cskills.enz0rd.com",
+          kicker: "Catálogo + segurança",
+          headline: "Mais de 4.600 skills, cada uma com nota.",
+          description:
+            "Catálogo não oficial de plugins e skills do Claude Code. Uma análise estática dá nota de 0 a 5 e aponta o arquivo e a linha de cada sinal. O índice é refeito a cada 6 horas por GitHub Actions.",
+          tags: ["Next.js", "TypeScript", "GitHub Actions"],
+          visual: ["nota de segurança", "arquivo:linha"],
+        },
+        {
+          key: "notchly",
+          name: "Notchly",
+          href: "https://notchly.enz0rd.com",
+          kicker: "Voz local no Linux",
+          headline: "Chame pelo nome. O notch responde.",
+          description:
+            "Assistente de voz que roda na sua máquina, com nome de ativação personalizado e vários idiomas. Ollama, Whisper e Piper por baixo, um notch animado em cima, ícone na bandeja e AppImage.",
+          tags: ["Python", "Ollama", "Whisper", "Piper"],
+          visual: ["ouvindo"],
+        },
+        {
+          key: "ars",
+          name: "Project Ars",
+          href: "https://projectars.enz0rd.com",
+          kicker: "Design vetorial open-source",
+          headline: "Um editor que desenha junto com você.",
+          description:
+            "Editor de design vetorial com assistente de IA integrado. Funciona com Claude, OpenAI e o protocolo MCP, então um agente também consegue automatizar o design.",
+          tags: ["React", "TypeScript", "Supabase", "MCP"],
+          visual: ["Claude", "MCP"],
+        },
+        {
+          key: "quickurl",
+          name: "quickurl",
+          href: "https://quickurl.com.br",
+          kicker: "Encurtador",
+          headline: "Do link gigante ao slug que você escolheu.",
+          description:
+            "Encurtador de URLs rápido e minimalista, com slugs personalizados e estatísticas de clique.",
+          tags: ["Next.js", "PostgreSQL"],
+          visual: ["https://exemplo.com/um/caminho/muito/longo?utm=campanha", "quickurl.com.br/seu-slug"],
+        },
+      ],
+    },
     projects: {
       title: "Projetos",
       note: "Uma seleção de produtos e experimentos feitos com tecnologias web.",
       selectedLabel: "Projeto selecionado",
       visitLabel: "Visitar projeto",
       items: [
+        {
+          name: "MoniTrip",
+          href: "https://monitrip.enz0rd.com",
+          description:
+            "Assistente de oportunidades de viagem: informe origem, orçamento e datas (ou deixe em aberto) e seja avisado quando surgir algo que vale a pena, inclusive destinos que você não considerou.",
+          tags: ["Next.js", "Neon", "PWA"],
+        },
         {
           name: "cskills",
           href: "https://cskills.enz0rd.com",
@@ -286,12 +375,81 @@ export const content: Record<Locale, Content> = {
       bio: "Fullstack developer experienced in TypeScript, JavaScript, React and Node.js, building robust and scalable applications. I started programming in January 2023 and have since built projects ranging from an email system to an educational platform inspired by Google Classroom, plus several RESTful APIs with Express.js. My focus is shipping high-quality, maintainable code.",
       ctaProjects: "View projects",
     },
+    featured: {
+      title: "Latest work",
+      note: "What I built most recently. Scroll to see each one in action.",
+      visitLabel: "Visit",
+      items: [
+        {
+          key: "monitrip",
+          name: "MoniTrip",
+          href: "https://monitrip.enz0rd.com",
+          kicker: "Group travel",
+          headline: "Someone watches the price for you.",
+          description:
+            "Tell it where you leave from, your budget and your dates (or leave them open). MoniTrip tracks flights and pings the group with a push when an opportunity shows up, including destinations nobody had considered.",
+          tags: ["Next.js", "Neon", "PWA", "Web Push"],
+          visual: ["Florianópolis", "Open destination"],
+        },
+        {
+          key: "cskills",
+          name: "cskills",
+          href: "https://cskills.enz0rd.com",
+          kicker: "Catalog + security",
+          headline: "4,600+ skills, each one scored.",
+          description:
+            "An unofficial catalog of Claude Code plugins and skills. Static analysis gives a 0 to 5 score and points to the file and line of every signal. The index is rebuilt every 6 hours by GitHub Actions.",
+          tags: ["Next.js", "TypeScript", "GitHub Actions"],
+          visual: ["security score", "file:line"],
+        },
+        {
+          key: "notchly",
+          name: "Notchly",
+          href: "https://notchly.enz0rd.com",
+          kicker: "Local voice on Linux",
+          headline: "Say its name. The notch answers.",
+          description:
+            "A voice assistant that runs on your machine, with a custom wake name and multiple languages. Ollama, Whisper and Piper underneath, an animated notch on top, a tray icon and an AppImage.",
+          tags: ["Python", "Ollama", "Whisper", "Piper"],
+          visual: ["listening"],
+        },
+        {
+          key: "ars",
+          name: "Project Ars",
+          href: "https://projectars.enz0rd.com",
+          kicker: "Open-source vector design",
+          headline: "An editor that draws along with you.",
+          description:
+            "A vector design editor with a built-in AI assistant. It works with Claude, OpenAI and the MCP protocol, so an agent can automate the design too.",
+          tags: ["React", "TypeScript", "Supabase", "MCP"],
+          visual: ["Claude", "MCP"],
+        },
+        {
+          key: "quickurl",
+          name: "quickurl",
+          href: "https://quickurl.com.br",
+          kicker: "URL shortener",
+          headline: "From a giant link to the slug you picked.",
+          description:
+            "A fast, minimal URL shortener with custom slugs and click analytics.",
+          tags: ["Next.js", "PostgreSQL"],
+          visual: ["https://example.com/a/very/long/path?utm=campaign", "quickurl.com.br/your-slug"],
+        },
+      ],
+    },
     projects: {
       title: "Projects",
       note: "A selection of products and experiments built with web technologies.",
       selectedLabel: "Selected project",
       visitLabel: "Visit project",
       items: [
+        {
+          name: "MoniTrip",
+          href: "https://monitrip.enz0rd.com",
+          description:
+            "A travel opportunity assistant: set origin, budget and dates (or leave them open) and get notified when something worth it shows up, including destinations you hadn't considered.",
+          tags: ["Next.js", "Neon", "PWA"],
+        },
         {
           name: "cskills",
           href: "https://cskills.enz0rd.com",

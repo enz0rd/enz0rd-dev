@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AmbientBackground } from "@/components/ambient-background";
 import { Providers } from "@/components/providers/providers";
 import { SITE_URL, SITE_NAME, SEO_TITLE, SEO_DESCRIPTION, SEO_KEYWORDS } from "@/lib/seo";
 import { SKILLS } from "@/lib/content";
@@ -119,6 +120,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <Providers>
+          <AmbientBackground />
           {children}
         </Providers>
       </body>

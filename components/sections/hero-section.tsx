@@ -18,7 +18,7 @@ export function HeroSection() {
       <div className="hero-lower">
         <p className="hero-bio">{t.hero.bio}</p>
         <div className="hero-actions">
-          <a className="hero-project-link" href="#projects">
+          <a className="hero-project-link" href="#featured">
             {t.hero.ctaProjects}
           </a>
           <ContactButton />
