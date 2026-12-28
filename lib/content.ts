@@ -7,7 +7,7 @@ export type Project = {
   tags: string[];
 };
 
-export type FeaturedKey = "monitrip" | "cskills" | "notchly" | "ars" | "quickurl";
+export type FeaturedKey = "mesapulse" | "monitrip" | "cskills" | "notchly" | "ars" | "quickurl";
 
 export type FeaturedProject = {
   key: FeaturedKey;
@@ -123,6 +123,22 @@ export const content: Record<Locale, Content> = {
       note: "O que construí mais recentemente. Role para ver cada um em ação.",
       visitLabel: "Visitar",
       items: [
+        {
+          key: "mesapulse",
+          name: "MesaPulse",
+          href: "https://mesapulse.enz0rd.com",
+          kicker: "Restaurantes",
+          headline: "O que a mesa achou, direto para quem resolve.",
+          description:
+            "Produto próprio para restaurantes. Um QR Code em cada mesa, o cliente avalia pelo celular, sem aplicativo nem cadastro, e as notas baixas chegam ao painel com a mesa e o comentário.",
+          tags: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
+          visual: [
+            "mesa 12",
+            "A comida chegou fria.",
+            "Mesa 12 · nota baixa no painel",
+            "dados de exemplo",
+          ],
+        },
         {
           key: "monitrip",
           name: "MoniTrip",
@@ -387,6 +403,22 @@ export const content: Record<Locale, Content> = {
       note: "What I built most recently. Scroll to see each one in action.",
       visitLabel: "Visit",
       items: [
+        {
+          key: "mesapulse",
+          name: "MesaPulse",
+          href: "https://mesapulse.enz0rd.com",
+          kicker: "Restaurantes",
+          headline: "What the table thought, straight to whoever can fix it.",
+          description:
+            "My own product for restaurants. A QR code on each table, the guest rates from their phone with no app or sign-up, and low ratings reach the dashboard with the table and the comment. In Portuguese.",
+          tags: ["Next.js", "NestJS", "PostgreSQL", "Prisma"],
+          visual: [
+            "table 12",
+            "The food arrived cold.",
+            "Table 12 · low rating on the dashboard",
+            "sample data",
+          ],
+        },
         {
           key: "monitrip",
           name: "MoniTrip",

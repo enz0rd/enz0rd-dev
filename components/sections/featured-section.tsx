@@ -4,6 +4,7 @@ import * as React from "react";
 import { ArrowUpRight } from "lucide-react";
 
 import { useLanguage } from "@/components/providers/language-provider";
+import { MesaPulseVisual } from "@/components/sections/mesapulse-visual";
 import type { FeaturedKey, FeaturedProject } from "@/lib/content";
 
 /** Drives `--p` (0 to 1) on every `.feature` from how far its sticky stage has travelled. */
@@ -196,6 +197,7 @@ function QuickurlVisual({ labels }: { labels: string[] }) {
 
 function Visual({ item }: { item: FeaturedProject }) {
   const map: Record<FeaturedKey, React.ReactNode> = {
+    mesapulse: <MesaPulseVisual labels={item.visual} />,
     monitrip: <MonitripVisual labels={item.visual} />,
     cskills: <CskillsVisual labels={item.visual} />,
     notchly: <NotchlyVisual labels={item.visual} />,

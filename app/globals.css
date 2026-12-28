@@ -900,6 +900,7 @@ a:focus-visible {
   height: calc(var(--span) * 100svh);
 }
 
+.feature[data-key="mesapulse"] { --span: 2.6; }
 .feature[data-key="monitrip"] { --span: 4.2; }
 .feature[data-key="cskills"] { --span: 2.6; }
 .feature[data-key="notchly"] { --span: 2.4; }
@@ -1145,6 +1146,30 @@ a:focus-visible {
   transform: translateY(calc((1 - var(--k)) * 10px));
 }
 
+/* MesaPulse: mesmas peças das outras cenas (rota traçada, preenchimento e linha marcada). */
+.viz-mesa__panel { fill: var(--card); stroke: var(--border); }
+.viz-mesa__ink { fill: var(--foreground); }
+.viz-mesa__label { fill: var(--foreground); font-size: 13px; }
+.viz-mesa__sample { fill: var(--muted-foreground); font-size: 10px; }
+.viz-mesa__route {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--k));
+  opacity: clamp(0, var(--k) * 20, 1);
+}
+.viz-mesa__end { fill: var(--primary); }
+.viz-mesa__fade { opacity: var(--k); }
+.viz-mesa__star { fill: none; stroke: var(--muted-foreground); stroke-linejoin: round; }
+/* A gema do produto: estrelas marcadas e a ficha da mesa. */
+.viz-mesa__gem { fill: #f5b50a; }
+.viz-mesa__type { clip-path: inset(0 calc((1 - var(--k)) * 100%) 0 0); }
+.viz-mesa__new { opacity: var(--k); transform: translateY(calc((1 - var(--k)) * -14px)); }
+.viz-mesa__flag { fill: color-mix(in oklab, #f5b50a 18%, var(--card)); }
+.viz-mesa__rows { fill: var(--muted-foreground); opacity: 0.25; }
+
 /* quickurl */
 .viz-url {
   display: grid;
@@ -1171,6 +1196,7 @@ a:focus-visible {
 
 @media (max-width: 820px) {
   .featured-section__intro { grid-template-columns: 1fr; }
+  .feature[data-key="mesapulse"] { --span: 2.2; }
   .feature[data-key="monitrip"] { --span: 3.4; }
   .feature[data-key="cskills"] { --span: 2.2; }
   .feature[data-key="notchly"] { --span: 2; }
@@ -1195,4 +1221,5 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .feature { height: auto; padding-block: 56px; }
   .feature__stage { position: static; height: auto; }
+  .feature[data-key="mesapulse"] .feature__stage { grid-template-rows: auto; }
 }
