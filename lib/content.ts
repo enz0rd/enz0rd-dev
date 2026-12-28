@@ -187,6 +187,13 @@ export const content: Record<Locale, Content> = {
       visitLabel: "Visitar projeto",
       items: [
         {
+          name: "MesaPulse",
+          href: "https://mesapulse.enz0rd.com",
+          description:
+            "Produto próprio para restaurantes: um QR Code em cada mesa, o cliente avalia pelo celular, sem aplicativo nem cadastro, e o painel mostra as notas baixas com a mesa e o comentário.",
+          tags: ["Next.js", "NestJS", "PostgreSQL"],
+        },
+        {
           name: "MoniTrip",
           href: "https://monitrip.enz0rd.com",
           description:
@@ -443,6 +450,13 @@ export const content: Record<Locale, Content> = {
       selectedLabel: "Selected project",
       visitLabel: "Visit project",
       items: [
+        {
+          name: "MesaPulse",
+          href: "https://mesapulse.enz0rd.com",
+          description:
+            "My own product for restaurants: a QR code on each table, the customer rates from their phone with no app or sign-up, and the dashboard shows low ratings with the table and the comment. In Portuguese.",
+          tags: ["Next.js", "NestJS", "PostgreSQL"],
+        },
         {
           name: "MoniTrip",
           href: "https://monitrip.enz0rd.com",
