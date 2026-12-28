@@ -1220,6 +1220,5 @@ a:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .feature { height: auto; padding-block: 56px; }
-  .feature__stage { position: static; height: auto; }
-  .feature[data-key="mesapulse"] .feature__stage { grid-template-rows: auto; }
+  .feature__stage { position: static; height: auto; grid-template-rows: auto; }
 }
